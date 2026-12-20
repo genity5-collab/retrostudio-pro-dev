@@ -1,0 +1,1 @@
+Touched, TouchEnded, MouseClick, RightMouseClick, MouseHoverEnter, MouseHoverLeave, MouseLeave, Died, Running, Jumping, PlayerAdded, PlayerRemoving, Activated, Equipped, Heartbeat, InputBegan, CharacterAdded, ChildAdded, ChildRemoved, DescendantAdded, Click, Click, Stopped, PluginButtonClicked, StudioSelectionChanged

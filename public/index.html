@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroStudio Pro Dev</title>
+<style>
+:root{--bg:#14101f;--panel:#1d1730;--panel2:#261e3f;--line:#3a2d5e;--text:#ece8f7;--mute:#9b92b8;--acc:#9b6bff;--pink:#ff5fa2;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0}
+header .tag{color:var(--pink);font-weight:700}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:0;min-height:calc(100vh - 53px)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow:auto}
+main{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:860px){.grid{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+h2:first-child{margin-top:0}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{resize:vertical;min-height:84px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:default}
+button.ghost{background:var(--panel2);border:1px solid var(--line);font-weight:500}
+button.danger{background:#7f1d1d}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.small{font-size:12px;color:var(--mute)}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mute);margin:8px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+pre{margin:0;background:#0e0a18;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+pre.lua{white-space:pre;word-break:normal}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.b-ok{background:#14532d;color:var(--ok)}.b-bad{background:#7f1d1d;color:var(--bad)}.b-warn{background:#713f12;color:var(--warn)}
+.log div{padding:2px 0;color:var(--mute);font-size:12px}.log .s{color:var(--text)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:var(--panel2);border:1px solid var(--line);font-weight:500}.tabs button.on{background:var(--acc);border-color:var(--acc)}
+#live{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;display:block;min-height:120px}
+.msg{white-space:pre-wrap}.you{border-left:3px solid var(--acc)}
+.copy{float:right}
+details summary{cursor:pointer;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<header><h1><span class="tag">R</span> RetroStudio Pro Dev</h1><span class="small">Describe it. Get a verified import string.</span></header>
+<div class="grid">
+<aside>
+  <h2>1. AI provider</h2>
+  <label>Provider</label><select id="provider"></select>
+  <div id="baseWrap" style="display:none"><label>Base URL (https://…/v1)</label><input id="baseUrl" placeholder="https://api.example.com/v1"></div>
+  <label>API key</label><input id="apiKey" type="password" placeholder="paste key" autocomplete="off">
+  <div class="row" style="margin-top:8px"><button id="loadModels" class="ghost">Load models</button></div>
+  <label>Model <span class="small" id="modelCount"></span></label>
+  <input id="modelFilter" placeholder="filter models…" style="margin-bottom:4px">
+  <select id="model" size="6"></select>
+  <div class="note">Keys stay in this browser (saved locally) and go only to the provider you chose. Nothing is stored on the server.</div>
+
+  <h2>2. Web research</h2>
+  <label><input type="checkbox" id="research" style="width:auto"> Let the AI search the web before coding</label>
+  <details><summary>Better search (optional keys)</summary>
+    <label>Tavily key</label><input id="tavilyKey" type="password">
+    <label>Brave key</label><input id="braveKey" type="password">
+    <label>Serper key</label><input id="serperKey" type="password">
+    <div class="small">No key: searches Roblox DevForum + StackOverflow. A Tavily key (free tier) gives much better results.</div>
+  </details>
+
+  <h2>3. AI's own VM (Render)</h2>
+  <div class="small" id="vmState">No VM connected.</div>
+  <details><summary>Create / connect a VM</summary>
+    <label>Render API key</label><input id="renderKey" type="password">
+    <label>VM repo (GitHub URL)</label><input id="vmRepo" value="https://github.com/genity5-collab/retro-ai-vm">
+    <div class="row" style="margin-top:8px"><button id="vmCreate">Create VM (free)</button><button id="vmCheck" class="ghost">Status</button></div>
+    <div class="note">Free plan = headless browser VM with a live view. A full live desktop needs a paid 2 GB plan; it is never created without your confirmation.</div>
+    <label>…or paste an existing VM</label>
+    <input id="vmUrl" placeholder="https://retro-ai-vm.onrender.com"><input id="vmToken" type="password" placeholder="VM token" style="margin-top:4px">
+    <div class="row" style="margin-top:8px"><button id="vmSave" class="ghost">Connect</button><button id="vmDel" class="danger">Delete VM</button></div>
+  </details>
+</aside>
+
+<main>
+  <div class="card">
+    <label style="margin-top:0">What should it build?</label>
+    <textarea id="prompt" placeholder="e.g. A coin that gives 5 coins when touched and respawns after 3 seconds"></textarea>
+    <details style="margin-top:6px"><summary>Edit an existing script (paste its import string)</summary>
+      <textarea id="existing" placeholder="paste a RetroStudio import string; the AI will decode it and modify it" style="min-height:60px"></textarea></details>
+    <div class="row" style="margin-top:10px"><button id="go">Build</button><span class="small" id="status"></span></div>
+  </div>
+
+  <div class="card" id="liveCard" style="display:none">
+    <div class="row"><b>Live view of the AI's VM</b><button id="liveToggle" class="ghost">Pause</button></div>
+    <img id="live" alt="VM live view">
+    <div class="small" id="liveMsg"></div>
+  </div>
+
+  <div class="card log" id="logCard" style="display:none"><div id="log"></div></div>
+  <div id="out"></div>
+
+  <div class="card">
+    <div class="tabs"><button class="on" data-t="dec">Import string → Luau</button><button data-t="enc">Luau → Import string</button></div>
+    <div id="tool" style="margin-top:10px"></div>
+  </div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

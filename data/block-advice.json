@@ -1,0 +1,798 @@
+{
+ "ChildAdded": {
+  "when": "Watch a container for new things: seat occupants, items dropped in a folder, spawned NPCs.",
+  "scope": "All"
+ },
+ "ChildRemoved": {
+  "when": "Detect things leaving a container or seat.",
+  "scope": "All"
+ },
+ "DescendantAdded": {
+  "when": "Track items in a deep model or map without wiring every sub-folder.",
+  "scope": "All"
+ },
+ "DescendantRemoved": {
+  "when": "Counting or cleanup when parts/NPCs disappear from a map section.",
+  "scope": "All"
+ },
+ "PropertyChanged": {
+  "when": "React to Value objects (BoolValue, IntValue, StringValue...) changing: the standard way to signal state between scripts.",
+  "scope": "All"
+ },
+ "AnyPropertyChanged": {
+  "when": "Debugging, or watching a whole object (e.g. Lighting) without choosing one property.",
+  "scope": "All"
+ },
+ "Heartbeat": {
+  "when": "Continuous logic (custom movement, per-frame checks). Prefer this to a While Loop with Wait(0).",
+  "scope": "All"
+ },
+ "RenderStepped": {
+  "when": "Smooth camera, first-person view, per-frame UI updates.",
+  "scope": "Local"
+ },
+ "BindToClose": {
+  "when": "Last-chance data saves.",
+  "scope": "Server"
+ },
+ "PartTouched": {
+  "when": "Kill bricks, coins, checkpoints, teleporters, pressure plates. Always check WHAT touched it (is it a character?) and debounce.",
+  "scope": "All"
+ },
+ "PartTouchEnded": {
+  "when": "Pressure plates that release; zones players leave.",
+  "scope": "All"
+ },
+ "ExplosionHit": {
+  "when": "Custom blast damage that scales with distance.",
+  "scope": "All"
+ },
+ "BodyPositionReachedTarget": {
+  "when": "Sequence the steps of elevators / moving platforms built with BodyPosition.",
+  "scope": "All"
+ },
+ "ToolEquipped": {
+  "when": "Set up per-equip state (GUI, speed boost, animation).",
+  "scope": "All"
+ },
+ "ToolUnequipped": {
+  "when": "Undo what Tool Equipped set up.",
+  "scope": "All"
+ },
+ "ToolActivated": {
+  "when": "Weapons, placers, utilities. Pair with Find Part On Ray and Take Damage for a gun.",
+  "scope": "All"
+ },
+ "ToolDeactivated": {
+  "when": "Stop automatic fire / held actions.",
+  "scope": "All"
+ },
+ "PlayerAdded": {
+  "when": "Create leaderstats, load saved data, give starting tools.",
+  "scope": "Server"
+ },
+ "PlayerRemoving": {
+  "when": "Save the leaving player's data.",
+  "scope": "Server"
+ },
+ "Chatted": {
+  "when": "Chat commands (compare Message to a command string).",
+  "scope": "Server"
+ },
+ "CharacterAdded": {
+  "when": "Re-apply per-life setup (health, speed, tools). Hook Humanoid events here.",
+  "scope": "Server"
+ },
+ "DialogChoiceSelected": {
+  "when": "NPC conversations.",
+  "scope": "Server"
+ },
+ "HumanoidDied": {
+  "when": "Death effects, scoring, respawn logic, NPC cleanup.",
+  "scope": "All"
+ },
+ "HumanoidFreeFalling": {
+  "when": "Fall damage, landing effects.",
+  "scope": "All"
+ },
+ "HumanoidJumping": {
+  "when": "Jump counters, jump sounds.",
+  "scope": "All"
+ },
+ "HumanoidRunning": {
+  "when": "Footstep sounds, stamina drain.",
+  "scope": "All"
+ },
+ "HumanoidSeated": {
+  "when": "Vehicle controls, seat-based mechanics.",
+  "scope": "All"
+ },
+ "HumanoidStateChanged": {
+  "when": "Generic state machine hooks (landed, climbing, swimming).",
+  "scope": "All"
+ },
+ "HumanoidMoveToFinished": {
+  "when": "Step NPCs along a path waypoint by waypoint.",
+  "scope": "All"
+ },
+ "LeaderstatChanged": {
+  "when": "Win conditions, rank-ups, shop unlocks when a stat crosses a number.",
+  "scope": "All"
+ },
+ "RemoteFireServer": {
+  "when": "Tell the server a player did something (button pressed, ability used). The server must validate it.",
+  "scope": "Local"
+ },
+ "RemoteFireClient": {
+  "when": "Show a message/effect/GUI to one player only.",
+  "scope": "Server"
+ },
+ "RemoteRecieveServer": {
+  "when": "Handle client requests. Validate every parameter.",
+  "scope": "Server"
+ },
+ "RemoteRecieveClient": {
+  "when": "Display server-driven messages, effects, UI updates.",
+  "scope": "Local"
+ },
+ "RemoteFunctionInvokeServer": {
+  "when": "Fetch data only the server has (inventory, price). Yields until the server answers.",
+  "scope": "Local"
+ },
+ "RemoteFunctionInvokeClient": {
+  "when": "Rarely wise: a client can stall or lie. Prefer events.",
+  "scope": "Server"
+ },
+ "RemoteFunctionOnInvokeServer": {
+  "when": "Answer client questions; return the value.",
+  "scope": "Server"
+ },
+ "RemoteFunctionOnInvokeClient": {
+  "when": "Answer server queries (use sparingly).",
+  "scope": "Local"
+ },
+ "BindableFire": {
+  "when": "Script-to-script signal inside one side; the wiki lists 'Fire Bindable Event' under Events > Bindable Events.",
+  "scope": "All"
+ },
+ "BindableRecieve": {
+  "when": "Callable 'function' across scripts: Fire from one, Receive in another.",
+  "scope": "All"
+ },
+ "BindableFunctionInvoke": {
+  "when": "Call logic in another script and get an answer back (same side).",
+  "scope": "All"
+ },
+ "BindableFunctionOnInvoke": {
+  "when": "The 'callee' half of a cross-script function.",
+  "scope": "All"
+ },
+ "ClickDetectorInteraction": {
+  "when": "Clickable doors, buttons, shops without building a GUI.",
+  "scope": "Server"
+ },
+ "LeftMouseDownLocal": {
+  "when": "Client-side aiming/firing input, build tools.",
+  "scope": "Local"
+ },
+ "LeftMouseUpLocal": {
+  "when": "Stop charging / stop firing.",
+  "scope": "Local"
+ },
+ "RightMouseDownLocal": {
+  "when": "Aim-down-sights, context actions.",
+  "scope": "Local"
+ },
+ "RightMouseUpLocal": {
+  "when": "End aim / context action.",
+  "scope": "Local"
+ },
+ "GetMouseTargetPart": {
+  "when": "Click-to-select, build tools, aiming.",
+  "scope": "Local"
+ },
+ "GetMouseTargetSurface": {
+  "when": "Placing things flush on a surface.",
+  "scope": "Local"
+ },
+ "GetMousePosition2D": {
+  "when": "UI drag, custom cursors.",
+  "scope": "Local"
+ },
+ "GetMousePosition3D": {
+  "when": "Place/teleport/shoot toward the cursor.",
+  "scope": "Local"
+ },
+ "SetMouseTargetFilterLocal": {
+  "when": "Ignore your own character/ghost previews when picking.",
+  "scope": "Local"
+ },
+ "JumpRequest": {
+  "when": "Double jump, jump cooldown, disable jump.",
+  "scope": "Local"
+ },
+ "GUILeftMouseButtonClick": {
+  "when": "Menus, shop buttons, toggles.",
+  "scope": "All"
+ },
+ "GUILeftMouseButtonDown": {
+  "when": "Press-and-hold UI (charge, drag start).",
+  "scope": "All",
+  "limit": "Official docs: available to Scripts and LocalScripts; yields."
+ },
+ "GUILeftMouseButtonUp": {
+  "when": "Release actions.",
+  "scope": "All"
+ },
+ "GUIRightMouseButtonDown": {
+  "when": "Alt actions on UI.",
+  "scope": "All"
+ },
+ "GUIRightMouseButtonUp": {
+  "when": "End alt actions.",
+  "scope": "All"
+ },
+ "GUIMouseEnter": {
+  "when": "Hover highlight, tooltips.",
+  "scope": "All"
+ },
+ "GUIMouseLeave": {
+  "when": "Remove hover effects.",
+  "scope": "All"
+ },
+ "GUIMouseMoved": {
+  "when": "Sliders, drag handles.",
+  "scope": "All"
+ },
+ "GUIMouseWheelForward": {
+  "when": "Scroll lists, zoom UI.",
+  "scope": "All"
+ },
+ "GUIMouseWheelBackward": {
+  "when": "Scroll lists, zoom UI.",
+  "scope": "All"
+ },
+ "TextBoxFocused": {
+  "when": "Clear placeholder text, pause hotkeys while typing.",
+  "scope": "All"
+ },
+ "TextBoxFocusLost": {
+  "when": "Submit typed input (codes, names).",
+  "scope": "All"
+ },
+ "SetObjectProperty": {
+  "when": "The workhorse: move, recolor, resize, hide/show, set Text, Health, WalkSpeed. Use Tween Object Property when the change should be smooth.",
+  "scope": "All"
+ },
+ "GetObjectProperty": {
+  "when": "Read Health, Position, Text, Parent before deciding something.",
+  "scope": "All"
+ },
+ "TweenObjectProperty": {
+  "when": "Doors, lifts, fades, UI motion.",
+  "scope": "All",
+  "limit": "Halts the code in the process (yields)."
+ },
+ "CreateObject": {
+  "when": "Spawn parts, effects, Value/Remote objects at runtime.",
+  "scope": "All"
+ },
+ "CloneObject": {
+  "when": "Spawners: keep a template and clone it.",
+  "scope": "All"
+ },
+ "DestroyObject": {
+  "when": "Collected items, temporary effects. For timed removal use Add Debris Item.",
+  "scope": "All"
+ },
+ "GetChildren": {
+  "when": "Feed Loop Through Table; count things; pick one.",
+  "scope": "All"
+ },
+ "GetDescendants": {
+  "when": "Recolor/scan an entire model.",
+  "scope": "All"
+ },
+ "IsA": {
+  "when": "Check what touched a part (BasePart? Humanoid?).",
+  "scope": "All"
+ },
+ "IsAncestorOf": {
+  "when": "Check whether something lives inside a model/zone.",
+  "scope": "All"
+ },
+ "IsDescendantOf": {
+  "when": "Check that a touched part belongs to a character/model.",
+  "scope": "All"
+ },
+ "WaitForChild": {
+  "when": "Things that load late (a new character's Humanoid, a GUI).",
+  "scope": "All"
+ },
+ "AddDebrisItem": {
+  "when": "Bullets, temporary effects, dropped items.",
+  "scope": "All"
+ },
+ "MoveModelTo": {
+  "when": "Respect-physics moves.",
+  "scope": "All"
+ },
+ "SetModelPrimaryPartCFrame": {
+  "when": "Exact placement/rotation, teleports, tween-like stepping.",
+  "scope": "All"
+ },
+ "GetModelBoundingBox": {
+  "when": "Find a model's center/size for zones and placement.",
+  "scope": "All"
+ },
+ "MakeJoints": {
+  "when": "Re-weld after rebuilding a model.",
+  "scope": "All"
+ },
+ "BreakJoints": {
+  "when": "Destruction effects, ragdoll/kill.",
+  "scope": "All"
+ },
+ "SetNetworkOwner": {
+  "when": "Smooth vehicles or carried objects for one player.",
+  "scope": "Server"
+ },
+ "IsTouching": {
+  "when": "Polling checks where an event is overkill.",
+  "scope": "All"
+ },
+ "GetTouchingParts": {
+  "when": "Zone checks: who is standing on this pad right now.",
+  "scope": "All"
+ },
+ "GetConnectedParts": {
+  "when": "Find every piece of an assembly.",
+  "scope": "All"
+ },
+ "SetPartPhysicalProperties": {
+  "when": "Ice floors, bouncy pads, heavy/light objects.",
+  "scope": "All"
+ },
+ "GetPartPhysicalProperties": {
+  "when": "Read before adjusting.",
+  "scope": "All"
+ },
+ "FireRocketPropulsion": {
+  "when": "Homing missiles, jetpack-style movers.",
+  "scope": "All"
+ },
+ "AbortRocketPropulsion": {
+  "when": "Cancel a missile/mover.",
+  "scope": "All"
+ },
+ "GetPartDirection": {
+  "when": "Shoot or push along a part's facing direction.",
+  "scope": "All"
+ },
+ "AssignCollisionGroup": {
+  "when": "Team-only doors, NPC-only walls, no-collide players.",
+  "scope": "All"
+ },
+ "RegisterCollisionGroup": {
+  "when": "Run once before Assign Collision Group.",
+  "scope": "All"
+ },
+ "CollisionGroupSetCollidable": {
+  "when": "Make Players pass through each other.",
+  "scope": "All"
+ },
+ "FindPartOnRay": {
+  "when": "Guns/lasers, line-of-sight, ground checks.",
+  "scope": "All"
+ },
+ "ComputePath": {
+  "when": "NPC navigation: Compute Path, Loop Through Table, Humanoid Move To each waypoint.",
+  "scope": "All"
+ },
+ "PlaySound": {
+  "when": "Effects, music, feedback.",
+  "scope": "All"
+ },
+ "StopSound": {
+  "when": "Cut effects/music.",
+  "scope": "All"
+ },
+ "TextBoxCaptureFocus": {
+  "when": "Focus an input box when a menu opens.",
+  "scope": "Local"
+ },
+ "TextBoxReleaseFocus": {
+  "when": "Stop typing when a menu closes.",
+  "scope": "Local"
+ },
+ "SetMouseIconLocal": {
+  "when": "Custom crosshair/cursor.",
+  "scope": "Local"
+ },
+ "GetPlayerFromCharacter": {
+  "when": "After Part Touched: is the toucher a player? Parent of the touching part is usually the character.",
+  "scope": "All"
+ },
+ "GetPlayersOnTeam": {
+  "when": "Team scoring, team-only effects.",
+  "scope": "All"
+ },
+ "LoadCharacter": {
+  "when": "Custom respawn flows, round resets.",
+  "scope": "Server"
+ },
+ "TeleportPlayerToPosition": {
+  "when": "Teleporters, arena starts, respawn points.",
+  "scope": "Server"
+ },
+ "TeleportToPlace": {
+  "when": "Hub games, lobbies.",
+  "scope": "Server"
+ },
+ "KickPlayer": {
+  "when": "Moderation commands. Always check who is allowed to run it.",
+  "scope": "Server"
+ },
+ "BanPlayer": {
+  "when": "Moderation tools with strict permission checks.",
+  "scope": "Server"
+ },
+ "CheckIfPlayerIsBanned": {
+  "when": "Gate access at join.",
+  "scope": "Server"
+ },
+ "HasBadge": {
+  "when": "Unlock content for badge holders.",
+  "scope": "Server"
+ },
+ "GiveBadge": {
+  "when": "Achievements. Guard with Has Badge to avoid repeats.",
+  "scope": "Server"
+ },
+ "HasGamepass": {
+  "when": "VIP doors, perks.",
+  "scope": "Server"
+ },
+ "GetUserIdFromNameAsync": {
+  "when": "Moderation by name, friend checks.",
+  "scope": "All"
+ },
+ "GetNameFromUserIdAsync": {
+  "when": "Display names for stored ids.",
+  "scope": "All"
+ },
+ "TakeDamage": {
+  "when": "Weapons, hazards. Respects ForceFields, unlike setting Health directly.",
+  "scope": "All"
+ },
+ "HumanoidMoveTo": {
+  "when": "NPC patrol/chase. Pair with Humanoid Move To Finished.",
+  "scope": "All"
+ },
+ "ChangeHumanoidState": {
+  "when": "Force jump/sit/ragdoll.",
+  "scope": "All"
+ },
+ "GetHumanoidState": {
+  "when": "Check if airborne/dead/seated.",
+  "scope": "All"
+ },
+ "CheckToolEquipped": {
+  "when": "Gate abilities on the held item.",
+  "scope": "All"
+ },
+ "CreateLeaderstat": {
+  "when": "Run in Player Added for each stat.",
+  "scope": "Server"
+ },
+ "GetLeaderstat": {
+  "when": "Read a score before awarding/spending.",
+  "scope": "All"
+ },
+ "SetLeaderstat": {
+  "when": "Reset on death/round start.",
+  "scope": "Server"
+ },
+ "AddToLeaderstat": {
+  "when": "Coins, points, kills.",
+  "scope": "Server"
+ },
+ "SaveVariable": {
+  "when": "Player progress. Save on Player Removing and Bind To Close, not every second.",
+  "scope": "Server",
+  "limit": "4 MB per key; 5 + 5*players operations per minute."
+ },
+ "LoadVariable": {
+  "when": "Load in Player Added; check Success before trusting LoadedData.",
+  "scope": "Server"
+ },
+ "SaveInstance": {
+  "when": "Player-built structures.",
+  "scope": "Server"
+ },
+ "LoadInstance": {
+  "when": "Restore player builds.",
+  "scope": "Server"
+ },
+ "AND": {
+  "when": "Combine conditions.",
+  "scope": "All"
+ },
+ "OR": {
+  "when": "Alternative conditions.",
+  "scope": "All"
+ },
+ "NOT": {
+  "when": "'If not touched yet'.",
+  "scope": "All"
+ },
+ "WhileLoop": {
+  "when": "Prefer the newer revision with Break/Continue support.",
+  "scope": "All"
+ },
+ "LoopThroughTable": {
+  "when": "Iterate Get Children / player lists / waypoint paths.",
+  "scope": "All"
+ },
+ "BreakLoop": {
+  "when": "Exit a round loop when a win condition hits.",
+  "scope": "All"
+ },
+ "Wait": {
+  "when": "Pacing loops, countdowns. Required inside While Loops.",
+  "scope": "All"
+ },
+ "ExecuteBlock": {
+  "when": "Reuse a stack or one block without defining a function.",
+  "scope": "All"
+ },
+ "DoNotRun": {
+  "when": "Make callable stacks.",
+  "scope": "All"
+ },
+ "SetVariable1": {
+  "when": "Name results, store counters/flags/state (e.g. a debounce flag).",
+  "scope": "All"
+ },
+ "TableInsert": {
+  "when": "Ordered lists (queues).",
+  "scope": "All"
+ },
+ "TableRemove": {
+  "when": "Remove used items.",
+  "scope": "All"
+ },
+ "TableFind": {
+  "when": "Check membership (is this player in the list?).",
+  "scope": "All"
+ },
+ "SortTable": {
+  "when": "Leaderboards, rankings.",
+  "scope": "All"
+ },
+ "GetTableLength": {
+  "when": "Counts, loop bounds.",
+  "scope": "All"
+ },
+ "Subtraction": {
+  "when": "Countdowns, distance deltas.",
+  "scope": "All"
+ },
+ "Multiplication": {
+  "when": "Scaling, speed boosts.",
+  "scope": "All"
+ },
+ "Division": {
+  "when": "Percentages, averages. Avoid dividing by 0.",
+  "scope": "All"
+ },
+ "ConstructVector3": {
+  "when": "Any position: teleport targets, spawn points, offsets.",
+  "scope": "All"
+ },
+ "SplitVector3": {
+  "when": "Read one axis (e.g. height).",
+  "scope": "All"
+ },
+ "DistanceBetweenPoints": {
+  "when": "Range checks, proximity triggers, damage falloff.",
+  "scope": "All"
+ },
+ "RotationBetweenPoints": {
+  "when": "Face one point toward another.",
+  "scope": "All"
+ },
+ "NormalizeVector3": {
+  "when": "Direction-only math before multiplying by a speed.",
+  "scope": "All"
+ },
+ "Vector3Dot": {
+  "when": "Is something in front of me? Angle tests.",
+  "scope": "All"
+ },
+ "Vector3Cross": {
+  "when": "Perpendicular vectors, surface orientation.",
+  "scope": "All"
+ },
+ "ConstructCFrame": {
+  "when": "Place a model/part at an exact pose.",
+  "scope": "All"
+ },
+ "SplitCFrame": {
+  "when": "Read where something is/faces.",
+  "scope": "All"
+ },
+ "InverseCFrame1": {
+  "when": "Convert spaces / relative offsets.",
+  "scope": "All"
+ },
+ "ToObjectSpace": {
+  "when": "Offsets relative to a part ('2 studs in front of me').",
+  "scope": "All"
+ },
+ "ToWorldSpace": {
+  "when": "Place a part relative to another part's orientation.",
+  "scope": "All"
+ },
+ "GetCFrameDirection": {
+  "when": "Push/shoot along a facing direction.",
+  "scope": "All"
+ },
+ "Angles": {
+  "when": "Rotate by axis angles; use Math Library rad to convert degrees.",
+  "scope": "All"
+ },
+ "ToEulerAnglesXYZ": {
+  "when": "Read a part's tilt/heading.",
+  "scope": "All"
+ },
+ "FromMatrix": {
+  "when": "Advanced orientation work.",
+  "scope": "All"
+ },
+ "FromAxisAngle": {
+  "when": "Spin around an arbitrary axis.",
+  "scope": "All"
+ },
+ "ConstructColor3": {
+  "when": "Exact custom colors.",
+  "scope": "All"
+ },
+ "SplitColor3": {
+  "when": "Read/adjust a color.",
+  "scope": "All"
+ },
+ "Color3ToHSV": {
+  "when": "Hue cycling, brightness edits.",
+  "scope": "All"
+ },
+ "HSVToColor3": {
+  "when": "Rainbow effects.",
+  "scope": "All"
+ },
+ "Color3ToBrickColor": {
+  "when": "Set BrickColor from RGB.",
+  "scope": "All"
+ },
+ "BrickColorToColor3": {
+  "when": "Use part colors in Color3 math.",
+  "scope": "All"
+ },
+ "ToString": {
+  "when": "Display numbers in GUI text.",
+  "scope": "All"
+ },
+ "ToNumber": {
+  "when": "Read typed input from a TextBox safely.",
+  "scope": "All"
+ },
+ "TypeOf": {
+  "when": "Validate remote/client input.",
+  "scope": "All"
+ },
+ "Substring": {
+  "when": "Parse commands (e.g. strip a prefix).",
+  "scope": "All"
+ },
+ "SplitString": {
+  "when": "Chat commands with arguments ('/kick Bob').",
+  "scope": "All"
+ },
+ "FindString": {
+  "when": "Check whether text contains something.",
+  "scope": "All"
+ },
+ "Upper": {
+  "when": "Case-insensitive compares.",
+  "scope": "All"
+ },
+ "Lower": {
+  "when": "Case-insensitive compares.",
+  "scope": "All"
+ },
+ "FilterString": {
+  "when": "Any player-typed text you show to others.",
+  "scope": "All"
+ },
+ "Print": {
+  "when": "Debugging: print variables at each step.",
+  "scope": "All"
+ },
+ "Warn": {
+  "when": "Flag unexpected-but-survivable states.",
+  "scope": "All"
+ },
+ "Comment": {
+  "when": "Label sections of a large script.",
+  "scope": "All"
+ },
+ "InsertModel": {
+  "when": "Runtime props, maps, packs. Cache the result; do not reload every frame.",
+  "scope": "Server",
+  "limit": "Rate limit: 5 + 5*players per minute."
+ },
+ "InsertRetrostudioAvatar": {
+  "when": "Display avatars, NPC dummies, statues.",
+  "scope": "Server"
+ },
+ "IsGameLoaded": {
+  "when": "Wait for load before touching the world (LocalScripts).",
+  "scope": "All"
+ },
+ "GetRobloxVersion": {
+  "when": "Era-specific features/materials.",
+  "scope": "All"
+ },
+ "IsStudio": {
+  "when": "Skip features that only work live (Reload Place, DataStore).",
+  "scope": "All"
+ },
+ "IsPlayingSolo": {
+  "when": "Testing shortcuts.",
+  "scope": "All"
+ },
+ "IsGuest": {
+  "when": "Limit saving/features for guests.",
+  "scope": "All"
+ },
+ "IsTouchscreen": {
+  "when": "Show mobile buttons/controls.",
+  "scope": "All"
+ },
+ "IsFriendsWith": {
+  "when": "Friend-only perks.",
+  "scope": "All"
+ },
+ "IsInGroup": {
+  "when": "Group-only doors/admin.",
+  "scope": "All"
+ },
+ "GetRankInGroup": {
+  "when": "Rank-based permissions.",
+  "scope": "All"
+ },
+ "OsTime": {
+  "when": "Cooldown timestamps, daily rewards.",
+  "scope": "All"
+ },
+ "OsClock": {
+  "when": "Benchmarking blocks.",
+  "scope": "All"
+ },
+ "OsDate": {
+  "when": "Show dates; time-of-day events.",
+  "scope": "All"
+ },
+ "GetServerTimeNow": {
+  "when": "Synchronized timers across clients.",
+  "scope": "All"
+ },
+ "ReloadPlace": {
+  "when": "Restart a game after a round/exploit.",
+  "scope": "Server"
+ },
+ "DumpMemory": {
+  "when": "See every variable your script holds at that moment.",
+  "scope": "All"
+ }
+}

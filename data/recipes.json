@@ -1,0 +1,319 @@
+[
+ {
+  "b": "SaveVariable",
+  "lua": "SaveVariable(10, \"coins\", false)",
+  "note": "save a value under a key"
+ },
+ {
+  "b": "LoadVariable",
+  "lua": "local coins = LoadVariable(\"coins\", false)",
+  "note": "load a saved value"
+ },
+ {
+  "b": "SaveInstance",
+  "lua": "SaveInstance(game.Workspace.Baseplate, \"platform\", false)",
+  "note": "save an object"
+ },
+ {
+  "b": "LoadInstance",
+  "lua": "local copy = LoadInstance(\"platform\", game.Workspace, false)",
+  "note": "load a saved object back into Workspace"
+ },
+ {
+  "b": "JsonEncode",
+  "lua": "local text = JsonEncode(game.Workspace.Baseplate)",
+  "note": "turn a table into text"
+ },
+ {
+  "b": "JsonDecode",
+  "lua": "local data = JsonDecode(\"{}\")",
+  "note": "turn saved text back into a table"
+ },
+ {
+  "b": "CreateLeaderstat",
+  "lua": "game.Players.PlayerAdded:Connect(function(player)\n  CreateLeaderstat(\"Speed\", 0)\nend)",
+  "note": "make a leaderstat, server script only"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "game.Players.PlayerAdded:Connect(function(player)\n  player.leaderstats.Speed.Value = player.leaderstats.Speed.Value + 1\nend)",
+  "note": "add 1 to a leaderstat, the documented way"
+ },
+ {
+  "b": "CreateObject",
+  "lua": "local part = Instance.new(\"Part\")",
+  "note": "constructor only; parent it last"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Parent = game.Workspace",
+  "note": "always the game. prefix, one .Parent per object, last line"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Anchored = true"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Name = \"Lava\""
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Transparency = 0.5"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Material = nil",
+  "note": "nil clears"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.BrickColor = \"Bright red\""
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "part.Velocity = Vector3.new(0, 50, 0)",
+  "note": "there is no impulse block, set Velocity"
+ },
+ {
+  "b": "GetObjectProperty",
+  "lua": "local hp = part.Transparency"
+ },
+ {
+  "b": "GetObjectProperty",
+  "lua": "local hum = player.Character.Humanoid",
+  "note": "dotted chain = one property read per step"
+ },
+ {
+  "b": "ConstructVector3",
+  "lua": "part.Size = Vector3.new(4, 1, 2)",
+  "note": "three plain numbers"
+ },
+ {
+  "b": "ConstructCFrame",
+  "lua": "part.CFrame = CFrame.new(0, 5, 0)",
+  "note": "position only, plain numbers"
+ },
+ {
+  "b": "ConstructUDim2",
+  "lua": "label.Size = UDim2.new(0.5, 0, 0, 40)"
+ },
+ {
+  "b": "SetVariable1",
+  "lua": "local coins = 0"
+ },
+ {
+  "b": "GetTableLength",
+  "lua": "local count = #items"
+ },
+ {
+  "b": "Addition",
+  "lua": "local total = a + b"
+ },
+ {
+  "b": "Subtraction",
+  "lua": "local left = a - b"
+ },
+ {
+  "b": "Multiplication",
+  "lua": "local scaled = a * 2"
+ },
+ {
+  "b": "Division",
+  "lua": "local half = a / 2"
+ },
+ {
+  "b": "Modulus",
+  "lua": "local rest = a % 2",
+  "note": "remainder"
+ },
+ {
+  "b": "randomNumber",
+  "lua": "local roll = math.random(1, 6)",
+  "note": "minimum, maximum"
+ },
+ {
+  "b": "CombineStrings",
+  "lua": "local msg = \"Coins: \" .. coins"
+ },
+ {
+  "b": "Print",
+  "lua": "print(\"ready\")"
+ },
+ {
+  "b": "Print",
+  "lua": "print(msg)"
+ },
+ {
+  "b": "Warn",
+  "lua": "warn(\"no target\")",
+  "note": "use for problems, not print"
+ },
+ {
+  "b": "Error",
+  "lua": "error(\"stopped\")"
+ },
+ {
+  "b": "DestroyObject",
+  "lua": "part:Destroy()"
+ },
+ {
+  "b": "CloneObject",
+  "lua": "local copy = part:Clone()"
+ },
+ {
+  "b": "FindFirstChild",
+  "lua": "local found = game.Workspace:FindFirstChild(\"Lava\")",
+  "note": "check a name exists before using it"
+ },
+ {
+  "b": "WaitForChild",
+  "lua": "local gui = player:WaitForChild(\"PlayerGui\")"
+ },
+ {
+  "b": "If",
+  "lua": "if hit.Parent:FindFirstChild(\"Humanoid\") then\n  print(\"player\")\nend",
+  "note": "a lookup inside a condition builds a real Find First Child block"
+ },
+ {
+  "b": "Angles",
+  "lua": "part.CFrame = part.CFrame * CFrame.Angles(0, math.rad(5), 0)",
+  "note": "turn a part by an amount each pass; reads the CFrame, builds the angles, multiplies, sets it"
+ },
+ {
+  "b": "SetObjectProperty",
+  "lua": "coin.Orientation = Vector3.new(0, spin, 0)",
+  "note": "spin a part this way, or turn it with the CFrame recipe below"
+ },
+ {
+  "b": "GetChildren",
+  "lua": "local kids = part:GetChildren()"
+ },
+ {
+  "b": "GetChildren",
+  "lua": "local list = game.Players:GetChildren()\nfor i, plr in ipairs(list) do\n  print(plr.Name)\nend",
+  "note": "every player: RetroStudio has no GetPlayers block, Players:GetChildren() is the same list"
+ },
+ {
+  "b": "GetDescendants",
+  "lua": "local all = part:GetDescendants()"
+ },
+ {
+  "b": "AddItemToDebris",
+  "lua": "game.Debris:AddItem(part, 3)",
+  "note": "delete after N seconds"
+ },
+ {
+  "b": "Wait",
+  "lua": "task.wait(1)"
+ },
+ {
+  "b": "Spawn",
+  "lua": "local function spin()\n  print(\"tick\")\nend\ntask.spawn(spin)",
+  "note": "own thread; define the function first, never inline"
+ },
+ {
+  "b": "If",
+  "lua": "if coins >= 10 then\n  print(\"rich\")\nend",
+  "note": "operators: == ~= > < >= <="
+ },
+ {
+  "b": "If",
+  "lua": "if coins >= 10 then\n  print(\"rich\")\nelse\n  print(\"poor\")\nend"
+ },
+ {
+  "b": "WhileLoop3",
+  "lua": "while coins < 10 do\n  coins = coins + 1\nend"
+ },
+ {
+  "b": "WhileLoop3",
+  "lua": "repeat\n  coins = coins + 1\nuntil coins >= 10"
+ },
+ {
+  "b": "WhileLoop3",
+  "lua": "for i = 1, 5 do\n  print(i)\nend",
+  "note": "numeric for = init + while + step"
+ },
+ {
+  "b": "LoopThroughTable",
+  "lua": "for i, v in pairs(items) do\n  print(v)\nend"
+ },
+ {
+  "b": "DefineFunction",
+  "lua": "local function jumpBoost(power)\n  print(power)\nend\njumpBoost(5)",
+  "note": "a function only runs when something calls it"
+ },
+ {
+  "b": "FunctionReturn",
+  "lua": "local function give()\n  local coins = 5\n  return coins\nend\nlocal start = give()",
+  "note": "return a value out of a function, then call it"
+ },
+ {
+  "b": "DefineFunction",
+  "lua": "local spin = function()\n  print(\"tick\")\nend\ntask.spawn(spin)",
+  "note": "function expression is fine, it becomes the same Define Function block"
+ },
+ {
+  "b": "ExecuteFunction",
+  "lua": "local function boost(power)\n  print(power)\nend\nboost(5)"
+ },
+ {
+  "b": "CreateTable",
+  "lua": "local items = {}"
+ },
+ {
+  "b": "SetTableValue",
+  "lua": "items[1] = \"apple\"",
+  "note": "numeric key"
+ },
+ {
+  "b": "SetTableValue",
+  "lua": "items[\"price\"] = 5",
+  "note": "string key in brackets, never a dot"
+ },
+ {
+  "b": "GetTableValue",
+  "lua": "local first = items[1]"
+ },
+ {
+  "b": "PlayerAdded",
+  "lua": "game.Players.PlayerAdded:Connect(function(player)\n  print(player.Name)\nend)"
+ },
+ {
+  "b": "CharacterAdded",
+  "lua": "player.CharacterAdded:Connect(function(character)\n  print(character.Name)\nend)"
+ },
+ {
+  "b": "ChildAdded",
+  "lua": "game.Workspace.ChildAdded:Connect(function(child)\n  print(child.Name)\nend)"
+ },
+ {
+  "b": "PartTouched",
+  "lua": "part.Touched:Connect(function(hit)\n  print(hit.Name)\nend)"
+ },
+ {
+  "b": "HumanoidDied",
+  "lua": "humanoid.Died:Connect(function()\n  print(\"down\")\nend)"
+ },
+ {
+  "b": "CreateObject",
+  "lua": "local stats = Instance.new(\"Folder\")\nstats.Name = \"leaderstats\"\nstats.Parent = player"
+ },
+ {
+  "b": "PlaySound",
+  "lua": "sound:Play()"
+ },
+ {
+  "b": "StopSound",
+  "lua": "sound:Stop()"
+ },
+ {
+  "b": "HumanoidMoveTo",
+  "lua": "humanoid:MoveTo(Vector3.new(0, 5, 0))",
+  "note": "humanoid only, not parts"
+ },
+ {
+  "b": "GetObjectProperty",
+  "lua": "humanoid:TakeDamage(10)"
+ }
+]
